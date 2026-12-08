@@ -26,26 +26,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheets/styles.css">
 
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
-
 <!-- ── Navigation ─────────────────────────────────── -->
 <nav class="top-nav">
     <div class="nav-inner">
-        <a href="#home" class="nav-brand">Taewan Kim</a>
+        <a href="#home" class="nav-brand">
+            <span class="nav-wordmark">taewankim</span>
+            <span class="nav-divider" aria-hidden="true">|</span>
+            <span class="nav-sub">HCI Research Scientist</span>
+        </a>
         <div class="nav-links">
-            <a href="#home" class="nav-wide">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#notes">Notes</a>
+            <a href="#home">About</a>
             <a href="#research">Research</a>
-            <a href="#work" class="nav-wide">Work</a>
             <a href="#publications">Publications</a>
-            <a href="https://github.com/Taewan-HCI/Kim.Taewan/raw/main/img/TaewanKim_CV_Apr2026.pdf" target="_blank">CV</a>
+            <a href="https://github.com/Taewan-HCI/Kim.Taewan/raw/main/img/TaewanKim_CV_Apr2026.pdf" target="_blank">CV ↗</a>
         </div>
     </div>
 </nav>
@@ -58,7 +57,7 @@
         <div class="hero">
             <div class="hero-eyebrow">HCI Research Scientist · TwelveLabs</div>
             <h1 class="hero-name">Taewan Kim<span class="hero-phd">, Ph.D.</span></h1>
-            <p class="hero-statement">Designing AI that helps people make sense of their inner worlds and the world around them.</p>
+            <p class="hero-statement">HCI and design researcher exploring how people and intelligent systems think, work, and live together.</p>
             <p class="hero-bio">I'm an HCI researcher and designer working at the intersection of human-AI interaction and AI-driven service design. At <a href="https://www.twelvelabs.io/" target="_blank"><strong>TwelveLabs</strong></a> I design the human-AI interaction language for video understanding. Before that I was a Senior Designer at <strong>Samsung Electronics</strong> and a research intern at <strong>NAVER AI Lab</strong>. I earned my Ph.D. from <strong>KAIST</strong>, advised by Professor <a href="https://galaxytourist.notion.site/galaxytourist/Hwajung-Hong-cc10b0291bbe4ca38dbf4882cd687423" target="_blank"><strong>Hwajung Hong</strong></a>, where I studied how large language models can support reflection and mental wellbeing in clinical and everyday settings.</p>
             <div class="hero-links">
                 <a href="mailto:twkim24@gmail.com" class="hero-email">twkim24@gmail.com</a>
@@ -160,7 +159,7 @@
 
 <div class="single-col wide-col">
     <!-- ── Experience & Education ───────────────────── -->
-    <div id="experience" class="trio">
+    <div id="experience" class="duo">
         <section>
             <h2 class="section-label">Experience</h2>
             <ul class="tl-list">
@@ -226,40 +225,10 @@
                 </li>
             </ul>
         </section>
-
-        <section class="photo-col" aria-label="Photos I took">
-            <h2 class="section-label">Off Work</h2>
-            {% assign photo_tiles = site.static_files | where_exp: "f", "f.path contains '/img/photos/tile-'" %}
-            <div class="photo-grid" id="photo-grid">
-                {% for f in photo_tiles limit: 6 %}<div class="photo-slot"><img src="{{ f.path | relative_url }}" alt=""></div>
-                {% endfor %}
-            </div>
-            <script type="application/json" id="photo-pool">[{% for f in photo_tiles %}"{{ f.path | relative_url }}"{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-        </section>
     </div>
 </div><!-- /single-col -->
 
-<section id="notes" class="single-col notes-section">
-    <div class="notes-heading">
-        <h2 class="section-label">Notes</h2>
-        <a href="{{ '/posts/' | relative_url }}" class="notes-all">View all notes ↗</a>
-    </div>
-    {% if site.posts.size > 0 %}
-    <ul class="notes-list">
-        {% for post in site.posts limit: 3 %}
-        <li>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-        </li>
-        {% endfor %}
-    </ul>
-    {% else %}
-    <p class="posts-lead">No notes yet.</p>
-    {% endif %}
-</section>
-
-<div class="section-band">
-<div class="section-band-inner">
+<div class="single-col">
     <!-- ── Research ─────────────────────────────────── -->
     <section id="research">
         <h2 class="section-label">Research</h2>
@@ -270,111 +239,106 @@
                 <h3 class="vision-title">Designing AI as an <u>Interactive Layer</u> for <u>Human Sensemaking</u></h3>
                 <p class="vision-lead">AI is becoming the layer through which people perceive, navigate, and act in the world. It is no longer just generating static information, but increasingly shaping human interpretation through interaction.</p>
             </div>
-
-            <div class="mediation-grid">
-            <div class="mediation-block">
-                <svg class="mediation-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4">
-                    <circle cx="19" cy="18" r="7"/>
-                    <path d="M7 44c0-8.5 5.4-14 12-14s12 5.5 12 14" stroke-linecap="round"/>
-                    <rect x="29" y="7" width="20" height="14" rx="4"/>
-                    <path d="M35 21l-3 5 6-3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="35" cy="14" r="1" fill="currentColor" stroke="none"/>
-                    <circle cx="39" cy="14" r="1" fill="currentColor" stroke="none"/>
-                    <circle cx="43" cy="14" r="1" fill="currentColor" stroke="none"/>
-                </svg>
-                <p class="mediation-statement">AI mediates how humans understand themselves.</p>
-                <p class="mediation-desc">Exploring how AI can support mental well-being through everyday interaction and reflection.</p>
-                <div class="demo-row">
-                    <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937" target="_blank" class="demo-card">
-                        <div class="demo-thumb product-thumb">
-                            <img src="img/mindfuldiary-demo.webp" loading="lazy" decoding="async" alt="MindfulDiary journaling app screens">
-                        </div>
-                        <div class="demo-info">
-                            <span class="demo-badge">CHI '24</span>
-                            <span class="demo-card-title">MindfulDiary</span>
-                            <span class="demo-arrow">↗</span>
-                        </div>
-                    </a>
-                    <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693" target="_blank" class="demo-card">
-                        <div class="demo-thumb product-thumb">
-                            <img src="img/diarymate-demo.webp" loading="lazy" decoding="async" alt="DiaryMate journaling interface">
-                        </div>
-                        <div class="demo-info">
-                            <span class="demo-badge">CHI '24</span>
-                            <span class="demo-card-title">DiaryMate</span>
-                            <span class="demo-arrow">↗</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <div class="mediation-block">
-                <svg class="mediation-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.4">
-                    <circle cx="26" cy="28" r="17"/>
-                    <path d="M9 28h34M26 11c5.5 4.7 5.5 28.6 0 34M26 11c-5.5 4.7-5.5 28.6 0 34" stroke-linecap="round"/>
-                    <circle cx="47" cy="16" r="1.6" fill="currentColor" stroke="none"/>
-                    <circle cx="49" cy="38" r="1.2" fill="currentColor" stroke="none"/>
-                    <circle cx="44" cy="46" r="1" fill="currentColor" stroke="none"/>
-                </svg>
-                <p class="mediation-statement">AI mediates how humans understand the world.</p>
-                <p class="mediation-desc">Exploring how AI can help people navigate and interpret complex, multimodal information such as video.</p>
-                <div class="demo-row">
-                    <a href="https://www.twelvelabs.io/jockey" target="_blank" class="demo-card">
-                        <div class="demo-thumb product-thumb fill-thumb">
-                            <img src="img/jockey-demo.webp" loading="lazy" decoding="async" alt="Jockey by TwelveLabs">
-                        </div>
-                        <div class="demo-info">
-                            <span class="demo-badge">Product</span>
-                            <span class="demo-card-title">Interaction Language for Jockey</span>
-                            <span class="demo-arrow">↗</span>
-                        </div>
-                    </a>
-                    <p class="demo-contribution">Jockey is TwelveLabs' agentic video AI. I led the design of its interaction language.</p>
-                </div>
-            </div>
-            </div>
         </div>
+
+        <ol class="research-list">
+            <li class="research-row">
+                <span class="research-row__num">01</span>
+                <div class="research-row__body">
+                    <h3 class="research-row__title">Human-AI Collaboration</h3>
+                    <p class="research-row__question">How people and intelligent agents think, create, and decide together while preserving human agency.</p>
+                    <p class="research-row__themes">Human-AI Interaction  |  Agent Memory  |  Co-creation  |  Human Agency  |  AI-assisted Decision Making</p>
+                </div>
+            </li>
+            <li class="research-row">
+                <span class="research-row__num">02</span>
+                <div class="research-row__body">
+                    <h3 class="research-row__title">AI for Human Understanding</h3>
+                    <p class="research-row__question">AI systems that help people revisit and make sense of their lived experiences for reflection and well-being.</p>
+                    <p class="research-row__themes">AI-mediated Self-reflection  |  Personal Informatics  |  Digital Well-being  |  Multimodal Experience Understanding</p>
+                </div>
+            </li>
+            <li class="research-row">
+                <span class="research-row__num">03</span>
+                <div class="research-row__body">
+                    <h3 class="research-row__title">Next-generation AI Interfaces</h3>
+                    <p class="research-row__question">New generative, multimodal, and agentic interface paradigms for an AI-native era.</p>
+                    <p class="research-row__themes">Generative Interfaces  |  Agentic Experiences  |  Multimodal Interaction  |  AI-native Design</p>
+                </div>
+            </li>
+        </ol>
     </section>
-</div><!-- /section-band-inner -->
-</div><!-- /section-band -->
+</div><!-- /single-col -->
 
 <div class="single-col">
     <!-- ── Selected work ────────────────────────────── -->
     <section id="work">
         <h2 class="section-label">Selected Work</h2>
-        <ul class="work-list">
-            <li class="work-item">
-                <div class="work-meta"><span class="pub-badge">2026 · TwelveLabs</span></div>
-                <div class="work-body">
-                    <h3 class="work-title"><a href="https://www.twelvelabs.io/jockey" target="_blank">Interaction Language for Jockey</a><span class="work-kind">Agentic video AI</span></h3>
-                    <p class="work-desc">Jockey is TwelveLabs' agentic video AI, which works across a user's video library. I contributed its interaction language, which turns the insights and data from video understanding into adaptive, generative interfaces shaped by each user's intent and task.</p>
+        <ul class="work-grid">
+            <li class="work-card">
+                <div class="work-card__media">
+                    <button type="button" class="work-card__video-trigger" data-video-trigger aria-label="Play DiaryMate introduction video">
+                        <img src="img/diarymate-demo.webp" loading="lazy" decoding="async" alt="DiaryMate journaling interface" style="--thumb-transform: translateY(6%) scale(1.18)">
+                        <span class="work-card__play-badge" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3.5L12.5 8L5 12.5V3.5Z" fill="currentColor" />
+                            </svg>
+                        </span>
+                    </button>
+                    <video class="work-card__video" hidden loop playsinline controls preload="none" aria-label="DiaryMate introduction video" data-work-video>
+                        <source src="videos/diarymate-intro.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="work-card__body">
+                    <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693" target="_blank" rel="noopener noreferrer" class="work-card__title-link">
+                        <h3 class="work-card__title">DiaryMate <span class="work-card__arrow" aria-hidden="true">↗</span></h3>
+                    </a>
+                    <div class="work-card__meta">CHI 2024 · Writing a diary together with an LLM</div>
+                    <p class="work-card__desc">A technology probe suggesting the next sentence of a journal entry, studied in a ten-day field deployment on perspective-taking and emotional agency.</p>
                 </div>
             </li>
-            <li class="work-item">
-                <div class="work-meta"><span class="pub-badge">CHI 2024</span></div>
-                <div class="work-body">
-                    <h3 class="work-title"><a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937" target="_blank">MindfulDiary</a><span class="work-kind">LLM journaling for psychiatric patients</span></h3>
-                    <p class="work-desc">A mobile journaling app designed with mental health professionals, which keeps free-form LLM conversation within clinicians' guidelines. In a four-week field study with 28 patients with major depressive disorder and five psychiatrists, patients kept richer daily records and psychiatrists understood their patients' daily contexts better.</p>
+            <li class="work-card">
+                <div class="work-card__media">
+                    <button type="button" class="work-card__video-trigger" data-video-trigger aria-label="Play MindfulDiary introduction video">
+                        <img src="img/mindfuldiary-demo.webp" loading="lazy" decoding="async" alt="MindfulDiary journaling app screens" style="--thumb-transform: translateY(8%) scale(1.24)">
+                        <span class="work-card__play-badge" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3.5L12.5 8L5 12.5V3.5Z" fill="currentColor" />
+                            </svg>
+                        </span>
+                    </button>
+                    <video class="work-card__video" hidden loop playsinline controls preload="none" aria-label="MindfulDiary introduction video" data-work-video>
+                        <source src="videos/mindfuldiary-intro.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="work-card__body">
+                    <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937" target="_blank" rel="noopener noreferrer" class="work-card__title-link">
+                        <h3 class="work-card__title">MindfulDiary <span class="work-card__arrow" aria-hidden="true">↗</span></h3>
+                    </a>
+                    <div class="work-card__meta">CHI 2024 · LLM journaling for psychiatric patients</div>
+                    <p class="work-card__desc">A mobile journaling app co-designed with clinicians to support 28 patients with major depressive disorder in a four-week hospital field study.</p>
                 </div>
             </li>
-            <li class="work-item">
-                <div class="work-meta"><span class="pub-badge">CHI 2024</span></div>
-                <div class="work-body">
-                    <h3 class="work-title"><a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693" target="_blank">DiaryMate</a><span class="work-kind">Writing a diary together with an LLM</span></h3>
-                    <p class="work-desc">A technology probe that suggests the next sentence of a journal entry. A ten-day field study with 24 people showed that AI suggestions helped them see their own experiences from several perspectives, and that some came to rely on the AI's wording for their emotions.</p>
+            <li class="work-card">
+                <div class="work-card__media">
+                    <button type="button" class="work-card__video-trigger work-card__video-trigger--cover" data-video-trigger aria-label="Play Interaction Language for Jockey introduction video">
+                        <img src="img/jockey-demo.webp" loading="lazy" decoding="async" alt="Jockey by TwelveLabs">
+                        <span class="work-card__play-badge" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 3.5L12.5 8L5 12.5V3.5Z" fill="currentColor" />
+                            </svg>
+                        </span>
+                    </button>
+                    <video class="work-card__video" hidden loop playsinline controls preload="none" aria-label="Interaction Language for Jockey introduction video" data-work-video>
+                        <source src="videos/jil-intro-1080p.mp4" type="video/mp4">
+                    </video>
                 </div>
-            </li>
-            <li class="work-item">
-                <div class="work-meta"><span class="pub-badge">CHI 2022</span></div>
-                <div class="work-body">
-                    <h3 class="work-title"><a href="https://doi.org/10.1145/3491102.3517701" target="_blank">MindScope</a><span class="work-kind">Algorithmic stress prediction for self-reflection</span></h3>
-                    <p class="work-desc">A personal informatics system that predicts stress and explains its prediction. In a 25-day field study with 36 college students, the predictions and explanations prompted people to revisit their assumptions about their own stress and plan how to cope. Featured in <a href="https://breakthroughs.kaist.ac.kr/?post_no=2261" target="_blank">KAIST Breakthroughs</a>.</p>
-                </div>
-            </li>
-            <li class="work-item">
-                <div class="work-meta"><span class="pub-badge">CHI 2020</span></div>
-                <div class="work-body">
-                    <h3 class="work-title"><a href="https://dl.acm.org/doi/abs/10.1145/3313831.3376743" target="_blank">A Vulnerable Bot</a><span class="work-kind">A social bot that receives care</span></h3>
-                    <p class="work-desc">A bot that asks for comfort instead of offering it. Over three weeks, 55 college students who responded to it reframed their own negative experiences, reported less stigma toward depression, and grew more open to seeking treatment.</p>
+                <div class="work-card__body">
+                    <a href="https://www.twelvelabs.io/jockey" target="_blank" rel="noopener noreferrer" class="work-card__title-link">
+                        <h3 class="work-card__title">Interaction Language for Jockey <span class="work-card__arrow" aria-hidden="true">↗</span></h3>
+                    </a>
+                    <div class="work-card__meta">2026 · TwelveLabs · Agentic video AI</div>
+                    <p class="work-card__desc">TwelveLabs' agentic video AI across a user's video library. I contributed its interaction language, turning video understanding into adaptive, generative interfaces.</p>
                 </div>
             </li>
         </ul>
@@ -386,238 +350,437 @@
     <!-- ── Publications ─────────────────────────────── -->
     <section id="publications" class="publications-section">
         <h2 class="section-label">Publications</h2>
+        <div class="pub-header-note">
+            <p><strong>BKCSA - #</strong>: <a href="https://www.kiise.or.kr/TopConferences/data/BK21%ED%94%8C%EB%9F%AC%EC%8A%A4%EC%82%AC%EC%97%85_CS%EB%B6%84%EC%95%BC_%EC%9A%B0%EC%88%98%EA%B5%AD%EC%A0%9C%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%EB%AA%A9%EB%A1%9D_2018.pdf" target="_blank" rel="noopener noreferrer">NRF-recognized top-tier CS conference</a> (Rank 1–4; 4 = highest).</p>
+        </div>
 
-        <h3 class="pub-group-title">Journal & Conference Papers</h3>
-        <ul class="pub-list">
+        <div class="pub-years">
+            <section class="pub-year" aria-labelledby="year-2026">
+                <div class="pub-year__rail">
+                    <h3 id="year-2026" class="pub-year__heading">2026</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">Scientific Reports 2026</span>
+                                <span class="pub-entry__format">· Journal · Full Paper · SCIE</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://www.nature.com/articles/s41598-025-31113-y" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://www.nature.com/articles/s41598-025-31113-y" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Enhancing Patient Participation in Emergency Department through Patient-Friendly Clinical Notes Generated by Large Language Models</a></h4>
+                        <p class="pub-entry__authors">Sung-In Kim, Joonyoung Park, <span class="is-pi">Taewan Kim</span>, Wooseok Seo, Tae Rim Kim, Won Chul Cha, Hwajung Hong</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://www.nature.com/articles/s41598-025-31113-y">Enhancing Patient Participation in Emergency Department through Patient-Friendly Clinical Notes Generated by Large Language Models</a></p>
-                <p class="pub-authors">Sung-In Kim, Joonyoung Park, <span class="self">Taewan Kim</span>, Wooseok Seo, Tae Rim Kim, Won Chul Cha, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">Scientific Reports 2026</span></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2025">
+                <div class="pub-year__rail">
+                    <h3 id="year-2025" class="pub-year__heading">2025</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2025</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 4</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/10.1145/3706598.3713383" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/10.1145/3706598.3713383" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Exploring Design Spaces to Facilitate Household Collaboration for Cohabiting Couples</a></h4>
+                        <p class="pub-entry__authors">Gahyeon Bae, Seo Kyoung Park, <span class="is-pi">Taewan Kim</span>, Hwajung Hong</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3706598.3713383">Exploring Design Spaces to Facilitate Household Collaboration for Cohabiting Couples</a></p>
-                <p class="pub-authors">Gahyeon Bae, Seo Kyoung Park, <span class="self">Taewan Kim</span>, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2025</span></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2024">
+                <div class="pub-year__rail">
+                    <h3 id="year-2024" class="pub-year__heading">2024</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2024</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 4</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937" target="_blank" rel="noopener noreferrer" class="pub-entry__link">MindfulDiary: Harnessing Large Language Model to Support Psychiatric Patients' Journaling</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Seolyeong Bae, Hyun AH Kim, Su-woo Lee, Hwajung Hong, Chanmo Yang, Young-Ho Kim</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2024</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 4</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693" target="_blank" rel="noopener noreferrer" class="pub-entry__link">DiaryMate: Understanding User Perceptions and Experience in Human-AI Collaboration for Personal Journaling</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Donghoon Shin, Young-Ho Kim, Hwajung Hong</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">DIS 2024</span>
+                                <span class="pub-entry__format">· Conference · Full Paper</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/10.1145/3643834.3660705" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/10.1145/3643834.3660705" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Co-Creating Question-and-Answer Style Articles with Large Language Models for Research Promotion</a></h4>
+                        <p class="pub-entry__authors">Hyunseung Lim, Ji Yong Cho, <span class="is-pi">Taewan Kim</span>, Jeongeon Park, Hyungyu Shin, Seulgi Choi, Sunghyun Park, Kyungjae Lee, Juho Kim, Moontae Lee, Hwajung Hong</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">JMIR Formative Research 2024</span>
+                                <span class="pub-entry__format">· Journal · Full Paper · ESCI · Scopus</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://formative.jmir.org/2024/1/e52157" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://formative.jmir.org/2024/1/e52157" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Promoting Self-Efficacy of Individuals with Autism in Practicing Social Skills in the Workplace Using Virtual Reality and Physiological Sensors: A Feasibility Study</a></h4>
+                        <p class="pub-entry__authors">Sung-In Kim, So-youn Jang, <span class="is-pi">Taewan Kim</span>, Bogoan Kim, Dayoung Jeong, Taehyung Noh, Mingon Jeong, Kaely Hall, Meelim Kim, Hee Jeong Yoo, Kyungsik Han, Hwajung Hong, Jennifer G. Kim</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2024 Workshop</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://drive.google.com/file/d/1EIT-HREGqTaRMQ1lJE2qpkQBG7frec8p/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://drive.google.com/file/d/1EIT-HREGqTaRMQ1lJE2qpkQBG7frec8p/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Evaluating and Auditing LLM-Driven Chatbots for Psychiatric Patients in Clinical Mental Health Settings</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Seolyeong Bae, Hyun AH Kim, Su-woo Lee, Hwajung Hong, Chanmo Yang, Young-Ho Kim</p>
+                        <p class="pub-entry__note">Workshop on Human-centered Evaluation and Auditing of Language Models (HEAL)</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2024 Workshop</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://drive.google.com/file/d/1nC2woXhdodJMV9bkZgwZ4FuoqHSYBug9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://drive.google.com/file/d/1nC2woXhdodJMV9bkZgwZ4FuoqHSYBug9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Towards an Evaluation of LLM-Generated Inspiration by Developing and Validating Inspiration Scale</a></h4>
+                        <p class="pub-entry__authors">Hyungyu Shin, Seulgi Choi, Ji Yong Cho, Sahar Admoni, Hyunseung Lim, <span class="is-pi">Taewan Kim</span>, Hwajung Hong, Moontae Lee, Juho Kim</p>
+                        <p class="pub-entry__note">Workshop on Human-centered Evaluation and Auditing of Language Models (HEAL)</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937">MindfulDiary: Harnessing Large Language Model to Support Psychiatric Patients' Journaling</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Seolyeong Bae, Hyun AH Kim, Su-woo Lee, Hwajung Hong, Chanmo Yang, Young-Ho Kim</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2024</span></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2023">
+                <div class="pub-year__rail">
+                    <h3 id="year-2023" class="pub-year__heading">2023</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2023 Workshop</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://drive.google.com/file/d/1jpwrdTbpt7tcFTw6WET4Sb2KZoSC7eSH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://drive.google.com/file/d/1jpwrdTbpt7tcFTw6WET4Sb2KZoSC7eSH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__link">DiaryMate: Exploring the Roles of Large Language Models in Facilitating AI-mediated Journaling</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Donghoon Shin, Young-Ho Kim, Hwajung Hong</p>
+                        <p class="pub-entry__note">Workshop on Intelligent and Interactive Writing Assistants (In2Writing)</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">IEEE BIGCOMP 2023</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://ieeexplore.ieee.org/abstract/document/10066645" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://ieeexplore.ieee.org/abstract/document/10066645" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Designing a Personalized Stress Management System for Call Center Workers</a></h4>
+                        <p class="pub-entry__authors">Kwangyoung Lee, Hyunseung Lim, Sooyeon Ahn, <span class="is-pi">Taewan Kim</span>, Hwajung Hong</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693">DiaryMate: Understanding User Perceptions and Experience in Human-AI Collaboration for Personal Journaling</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Donghoon Shin, Young-Ho Kim, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2024</span></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2022">
+                <div class="pub-year__rail">
+                    <h3 id="year-2022" class="pub-year__heading">2022</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2022</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 4</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://doi.org/10.1145/3491102.3517701" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1rEv0pESDvZXClkWMz-y-BSI1lwGv2KlG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://doi.org/10.1145/3491102.3517701" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Prediction for Retrospection: Integrating Algorithmic Stress Prediction into Personal Informatics Systems for College Students' Mental Health</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Haesoo Kim, Hayeon Lee, Hwarang Goh, Shakhboz Abdigapporov, Mingon Jeong, Hyunsung Cho, Kyungsik Han, Youngtae Noh, Sung-Ju Lee, Hwajung Hong</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2022</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 4</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://doi.org/10.1145/3491102.3517561" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1OKNsZTntRza6e1xYvPRdiNi9Ax3Sz5Or/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://doi.org/10.1145/3491102.3517561" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Sad or Just Jealous? Using Experience Sampling to Understand and Detect Negative Affective Experiences on Instagram</a></h4>
+                        <p class="pub-entry__authors">Mintra Ruensuk, <span class="is-pi">Taewan Kim</span>, Hwajung Hong, Ian Oakley</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CSCW 2022</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 3</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/10.1145/3555082" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1UK-8S3aiOHygc24T6rO-NccypzaBXIEF/view?usp=share_link" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/10.1145/3555082" target="_blank" rel="noopener noreferrer" class="pub-entry__link">The Workplace Playbook VR: Exploring the Design Space of Virtual Reality to Foster Understanding and Support of Autistic People in the Workplace</a></h4>
+                        <p class="pub-entry__authors">Jennifer G. Kim, <span class="is-pi">Taewan Kim</span>, Sungin Kim, Soyeon Jang, Stephanie Lee, Heejung Yoo, Kyungsik Han, Hwajung Hong</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">VRST 2022</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 1</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/10.1145/3562939.3565608" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1lfrn-frQZB-BUJHw7ChmCDSjB0i3GKt2/view?usp=share_link" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/10.1145/3562939.3565608" target="_blank" rel="noopener noreferrer" class="pub-entry__link">VISTA: Understanding Characteristics of Autistic People through a VR-based Interactive Social Skills Training System</a></h4>
+                        <p class="pub-entry__authors">Bogoan Kim, Dayoung Jeong, Mingon Jeong, Taehyung Noh, Sung-In Kim, <span class="is-pi">Taewan Kim</span>, So-youn Jang, Hee Jeong Yoo, Jennifer G. Kim, Hwajung Hong, Kyungsik Han</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3643834.3660705">Co-Creating Question-and-Answer Style Articles with Large Language Models for Research Promotion</a></p>
-                <p class="pub-authors">Hyunseung Lim, Ji Yong Cho, <span class="self">Taewan Kim</span>, Jeongeon Park, Hyungyu Shin, Seulgi Choi, Sunghyun Park, Kyungjae Lee, Juho Kim, Moontae Lee, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">DIS 2024</span></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2021">
+                <div class="pub-year__rail">
+                    <h3 id="year-2021" class="pub-year__heading">2021</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">JMIR Mental Health 2021</span>
+                                <span class="pub-entry__format">· Journal · Full Paper · SCIE</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://mental.jmir.org/2021/10/e23465" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1B2vgjTg_vcBWFLYmOw4jZRiruMQkMwR9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://mental.jmir.org/2021/10/e23465" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Understanding University Students' Experiences, Perceptions, and Attitudes Toward Peers Displaying Mental Health-related Problems on Social Network Sites</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Hwajung Hong</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2021 Workshop</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://drive.google.com/file/d/1Y2KLQmBRPKBEos1QYcaneLPwmISeb5-N/view" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://drive.google.com/file/d/1Y2KLQmBRPKBEos1QYcaneLPwmISeb5-N/view" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Leveraging Challenges of an Algorithm-Based Symptom Checker on User Trust through Explainable AI</a></h4>
+                        <p class="pub-entry__authors">Youjin Hwang, <span class="is-pi">Taewan Kim</span>, Junhan Kim, Joonhwan Lee, Hwajung Hong</p>
+                        <p class="pub-entry__note">Workshop on Realizing AI in Healthcare: Challenges Appearing in the Wild</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">HCI Korea 2021</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://drive.google.com/file/d/1gG2XxffOtBx6ohDSFps8g2CNjHoY655q/view" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://drive.google.com/file/d/1gG2XxffOtBx6ohDSFps8g2CNjHoY655q/view" target="_blank" rel="noopener noreferrer" class="pub-entry__link">질병의 자가 진단을 위한 알고리즘 기반 증상 확인 애플리케이션의 사용자 경험에 관한 탐색적 연구</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Youjin Hwang, Junhan Kim, Joonhwan Lee, Hwajung Hong</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://formative.jmir.org/2024/1/e52157">Promoting Self-Efficacy of Individuals with Autism in Practicing Social Skills in the Workplace Using Virtual Reality and Physiological Sensors: A Feasibility Study</a></p>
-                <p class="pub-authors">Sung-In Kim, So-youn Jang, <span class="self">Taewan Kim</span>, Bogoan Kim, Dayoung Jeong, Taehyung Noh, Mingon Jeong, Kaely Hall, Meelim Kim, Hee Jeong Yoo, Kyungsik Han, Hwajung Hong, Jennifer G. Kim</p>
-                <p class="pub-meta"><span class="pub-venue">JMIR Formative Research 2024</span></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2020">
+                <div class="pub-year__rail">
+                    <h3 id="year-2020" class="pub-year__heading">2020</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2020</span>
+                                <span class="pub-entry__format">· Conference · Full Paper · BKCSA - 4</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/abs/10.1145/3313831.3376743" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1Mybrw_6DC98xS6KXUR0lcbENucuWuM3J/view" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/abs/10.1145/3313831.3376743" target="_blank" rel="noopener noreferrer" class="pub-entry__link">In Helping a Vulnerable Bot, You Help Yourself: Designing a Social Bot as a Care-Receiver to Promote Mental Health and Reduce Stigma</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Mintra Ruensuk, Hwajung Hong</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://doi.org/10.1145/3491102.3517701">Prediction for Retrospection: Integrating Algorithmic Stress Prediction into Personal Informatics Systems for College Students' Mental Health</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Haesoo Kim, Hayeon Lee, Hwarang Goh, Shakhboz Abdigapporov, Mingon Jeong, Hyunsung Cho, Kyungsik Han, Youngtae Noh, Sung-Ju Lee, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2022</span> · <a href="https://drive.google.com/file/d/1rEv0pESDvZXClkWMz-y-BSI1lwGv2KlG/view?usp=sharing">PDF</a></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2018">
+                <div class="pub-year__rail">
+                    <h3 id="year-2018" class="pub-year__heading">2018</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">Archives of Design Research 2018</span>
+                                <span class="pub-entry__format">· Journal · Full Paper · Scopus · KCI</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://doi.org/10.15187/adr.2018.11.31.4.23" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/14Bx8AF0Dts-Qta02l5SBD2ZOmWnF3dpl/view" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://doi.org/10.15187/adr.2018.11.31.4.23" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Design Constraints and Their Influence upon Design Outcome</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, James Andrew Self, Hwajung Hong</p>
+                    </li>
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CSCW 2018 Workshop</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://drive.google.com/file/d/1CHSTtNAiKYv0aA1ikpc4owbm_e_h2TzS/view" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://drive.google.com/file/d/1CHSTtNAiKYv0aA1ikpc4owbm_e_h2TzS/view" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Studying Students Experiencing Mental Health Problems</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Hwajung Hong</p>
+                        <p class="pub-entry__note">Workshop on Conducting Research with Stigmatized Populations</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://doi.org/10.1145/3491102.3517561">Sad or Just Jealous? Using Experience Sampling to Understand and Detect Negative Affective Experiences on Instagram</a></p>
-                <p class="pub-authors">Mintra Ruensuk, <span class="self">Taewan Kim</span>, Hwajung Hong, Ian Oakley</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2022</span> · <a href="https://drive.google.com/file/d/1OKNsZTntRza6e1xYvPRdiNi9Ax3Sz5Or/view?usp=sharing">PDF</a></p>
-            </li>
+            <section class="pub-year" aria-labelledby="year-2017">
+                <div class="pub-year__rail">
+                    <h3 id="year-2017" class="pub-year__heading">2017</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">DIS 2017 Demo</span>
+                                <span class="pub-entry__format">· Conference · Demo</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/10.1145/3064857.3079183" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://drive.google.com/file/d/1M6rPOFV3lEyjL5JPzq8seV9uUsFbycRH/view" target="_blank" rel="noopener noreferrer" class="pub-entry__action">PDF ↗</a>
+                                <a href="https://www.youtube.com/watch?v=gCBQhNUlmzo" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Video ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/10.1145/3064857.3079183" target="_blank" rel="noopener noreferrer" class="pub-entry__link">Calm Station: An Interactive Perpetual Desk Object that Reduces Digital Distractions</a></h4>
+                        <p class="pub-entry__authors"><span class="is-pi">Taewan Kim</span>, Young-Woo Park, Hwajung Hong</p>
+                    </li>
+                </ul>
+            </section>
 
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3555082">The Workplace Playbook VR: Exploring the Design Space of Virtual Reality to Foster Understanding and Support of Autistic People in the Workplace</a></p>
-                <p class="pub-authors">Jennifer G. Kim, <span class="self">Taewan Kim</span>, Sungin Kim, Soyeon Jang, Stephanie Lee, Heejung Yoo, Kyungsik Han, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CSCW 2022</span> · <a href="https://drive.google.com/file/d/1UK-8S3aiOHygc24T6rO-NccypzaBXIEF/view?usp=share_link">PDF</a></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3562939.3565608">VISTA: Understanding Characteristics of Autistic People through a VR-based Interactive Social Skills Training System</a></p>
-                <p class="pub-authors">Bogoan Kim, Dayoung Jeong, Mingon Jeong, Taehyung Noh, Sung-In Kim, <span class="self">Taewan Kim</span>, So-youn Jang, Hee Jeong Yoo, Jennifer G. Kim, Hwajung Hong, Kyungsik Han</p>
-                <p class="pub-meta"><span class="pub-venue">VRST 2022</span> · <a href="https://drive.google.com/file/d/1lfrn-frQZB-BUJHw7ChmCDSjB0i3GKt2/view?usp=share_link">PDF</a></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://mental.jmir.org/2021/10/e23465">Understanding University Students' Experiences, Perceptions, and Attitudes Toward Peers Displaying Mental Health-related Problems on Social Network Sites</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">JMIR Mental Health 2021</span> · <a href="https://drive.google.com/file/d/1B2vgjTg_vcBWFLYmOw4jZRiruMQkMwR9/view?usp=sharing">PDF</a></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/abs/10.1145/3313831.3376743">In Helping a Vulnerable Bot, You Help Yourself: Designing a Social Bot as a Care-Receiver to Promote Mental Health and Reduce Stigma</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Mintra Ruensuk, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2020</span> · <a href="https://drive.google.com/file/d/1Mybrw_6DC98xS6KXUR0lcbENucuWuM3J/view">PDF</a></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://doi.org/10.15187/adr.2018.11.31.4.23">Design Constraints and Their Influence upon Design Outcome</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, James Andrew Self, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">Archives of Design Research 2018</span> · <a href="https://drive.google.com/file/d/14Bx8AF0Dts-Qta02l5SBD2ZOmWnF3dpl/view">PDF</a></p>
-            </li>
-
-        </ul>
-
-        <h3 class="pub-group-title">Extended Abstracts & Workshop Papers</h3>
-        <ul class="pub-list">
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://drive.google.com/file/d/1EIT-HREGqTaRMQ1lJE2qpkQBG7frec8p/view?usp=sharing">Evaluating and Auditing LLM-Driven Chatbots for Psychiatric Patients in Clinical Mental Health Settings</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Seolyeong Bae, Hyun AH Kim, Su-woo Lee, Hwajung Hong, Chanmo Yang, Young-Ho Kim</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2024 Workshop</span> · Workshop on Human-centered Evaluation and Auditing of Language Models (HEAL)</p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://drive.google.com/file/d/1nC2woXhdodJMV9bkZgwZ4FuoqHSYBug9/view?usp=sharing">Towards an Evaluation of LLM-Generated Inspiration by Developing and Validating Inspiration Scale</a></p>
-                <p class="pub-authors">Hyungyu Shin, Seulgi Choi, Ji Yong Cho, Sahar Admoni, Hyunseung Lim, <span class="self">Taewan Kim</span>, Hwajung Hong, Moontae Lee, Juho Kim</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2024 Workshop</span> · Workshop on Human-centered Evaluation and Auditing of Language Models (HEAL)</p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://drive.google.com/file/d/1jpwrdTbpt7tcFTw6WET4Sb2KZoSC7eSH/view?usp=sharing">DiaryMate: Exploring the Roles of Large Language Models in Facilitating AI-mediated Journaling</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Donghoon Shin, Young-Ho Kim, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2023 Workshop</span> · Workshop on Intelligent and Interactive Writing Assistants (In2Writing)</p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/10066645">Designing a Personalized Stress Management System for Call Center Workers</a></p>
-                <p class="pub-authors">Kwangyoung Lee, Hyunseung Lim, Sooyeon Ahn, <span class="self">Taewan Kim</span>, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">IEEE BIGCOMP 2023</span></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://drive.google.com/file/d/1Y2KLQmBRPKBEos1QYcaneLPwmISeb5-N/view">Leveraging Challenges of an Algorithm-Based Symptom Checker on User Trust through Explainable AI</a></p>
-                <p class="pub-authors">Youjin Hwang, <span class="self">Taewan Kim</span>, Junhan Kim, Joonhwan Lee, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2021 Workshop</span> · Workshop on Realizing AI in Healthcare: Challenges Appearing in the Wild</p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://drive.google.com/file/d/1gG2XxffOtBx6ohDSFps8g2CNjHoY655q/view">질병의 자가 진단을 위한 알고리즘 기반 증상 확인 애플리케이션의 사용자 경험에 관한 탐색적 연구</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Youjin Hwang, Junhan Kim, Joonhwan Lee, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">HCI Korea 2021</span></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://drive.google.com/file/d/1CHSTtNAiKYv0aA1ikpc4owbm_e_h2TzS/view">Studying Students Experiencing Mental Health Problems</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">CSCW 2018 Workshop</span> · Workshop on Conducting Research with Stigmatized Populations</p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3064857.3079183">Calm Station: An Interactive Perpetual Desk Object that Reduces Digital Distractions</a></p>
-                <p class="pub-authors"><span class="self">Taewan Kim</span>, Young-Woo Park, Hwajung Hong</p>
-                <p class="pub-meta"><span class="pub-venue">DIS 2017 Demo</span> · <a href="https://drive.google.com/file/d/1M6rPOFV3lEyjL5JPzq8seV9uUsFbycRH/view">PDF</a> · <a href="https://www.youtube.com/watch?v=gCBQhNUlmzo">Video</a></p>
-            </li>
-
-            <li class="pub-item">
-                <p class="pub-title"><a href="https://dl.acm.org/doi/10.1145/2702613.2726952">FamCom: A Communication Service Enhancing Conversation Quality Between Elders Residing in Care Hospital and Their Family Member</a></p>
-                <p class="pub-authors">Mingu Kanng, <span class="self">Taewan Kim</span>, Youngjae Kim, Junghwan Ahn</p>
-                <p class="pub-meta"><span class="pub-venue">CHI 2015</span> · Student Design Competition · <a href="https://www.youtube.com/watch?v=hnQ5MZfrw60">Video</a></p>
-            </li>
-
-        </ul>
+            <section class="pub-year" aria-labelledby="year-2015">
+                <div class="pub-year__rail">
+                    <h3 id="year-2015" class="pub-year__heading">2015</h3>
+                </div>
+                <ul class="pub-list">
+                    <li class="pub-entry">
+                        <div class="pub-entry__top">
+                            <div class="pub-entry__venue-line">
+                                <span class="pub-entry__venue">CHI 2015</span>
+                                <span class="pub-entry__format">· Conference · Extended Abstract</span>
+                            </div>
+                            <span class="pub-entry__links">
+                                <a href="https://dl.acm.org/doi/10.1145/2702613.2726952" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Paper ↗</a>
+                                <a href="https://www.youtube.com/watch?v=hnQ5MZfrw60" target="_blank" rel="noopener noreferrer" class="pub-entry__action">Video ↗</a>
+                            </span>
+                        </div>
+                        <h4 class="pub-entry__title"><a href="https://dl.acm.org/doi/10.1145/2702613.2726952" target="_blank" rel="noopener noreferrer" class="pub-entry__link">FamCom: A Communication Service Enhancing Conversation Quality Between Elders Residing in Care Hospital and Their Family Member</a></h4>
+                        <p class="pub-entry__authors">Mingu Kanng, <span class="is-pi">Taewan Kim</span>, Youngjae Kim, Junghwan Ahn</p>
+                        <p class="pub-entry__note">Student Design Competition</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
     </section>
-
 </div><!-- /single-col -->
 
+<section id="off-work" class="single-col offwork-section" aria-label="Photos I took">
+    <h2 class="section-label">Off Work</h2>
+    {% assign photo_tiles = site.static_files | where_exp: "f", "f.path contains '/img/photos/tile-'" %}
+    <div class="photo-grid" id="photo-grid">
+        {% for f in photo_tiles limit: 6 %}<div class="photo-slot"><img src="{{ f.path | relative_url }}" alt=""></div>
+        {% endfor %}
+    </div>
+    <script type="application/json" id="photo-pool">[{% for f in photo_tiles %}"{{ f.path | relative_url }}"{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</section>
 
     <footer class="site-footer">
-        <p>© Taewan Kim</p>
+        <p>Taewan Kim © 2026</p>
     </footer>
 
 </main>
 
 <script>
-// ── Background graph animation ────────────────────
+// ── Selected work video trigger ───────────────────
 (function () {
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  const isMobile = () => window.innerWidth < 641;
-  const NUM = isMobile() ? 8 : 22;
-  let nodes = [];
-  let W, H;
+  const videoTriggers = document.querySelectorAll('[data-video-trigger]');
+  const workVideos = document.querySelectorAll('[data-work-video]');
 
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
+  videoTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const media = trigger.closest('.work-card__media');
+      const video = media ? media.querySelector('[data-work-video]') : null;
+      if (!video) return;
 
-  function init() {
-    nodes = Array.from({ length: NUM }, () => ({
-      x:  Math.random() * W,
-      y:  Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      pulse: 0,
-    }));
-  }
+      workVideos.forEach((other) => {
+        if (other !== video && !other.paused) {
+          other.pause();
+        }
+      });
 
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // nodes only — no connecting lines, kept very quiet
-    nodes.forEach(n => {
-      const r = 1.4 + n.pulse * 2.5;
-      const a = 0.1 + n.pulse * 0.22;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(60,57,48,${a})`;
-      ctx.fill();
-
-      // pulse ring
-      if (n.pulse > 0.05) {
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, r + 5 * (1 - n.pulse), 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(60,57,48,${n.pulse * 0.08})`;
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-      }
+      trigger.hidden = true;
+      video.hidden = false;
+      video.play().catch(() => {});
+      video.focus();
     });
-  }
-
-  function tick() {
-    nodes.forEach(n => {
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0 || n.x > W) n.vx *= -1;
-      if (n.y < 0 || n.y > H) n.vy *= -1;
-      if (n.pulse > 0) n.pulse = Math.max(0, n.pulse - 0.018);
-    });
-    draw();
-    requestAnimationFrame(tick);
-  }
-
-  // random pulse
-  setInterval(() => {
-    nodes[Math.floor(Math.random() * NUM)].pulse = 1;
-  }, isMobile() ? 3600 : 1800);
-
-  resize();
-  window.addEventListener('resize', () => { resize(); init(); });
-  init();
-  tick();
+  });
 })();
-
-// ── Research card toggle ──────────────────────────
-document.querySelectorAll('.research-card').forEach(card => {
-    card.addEventListener('click', e => {
-        // demo-card 링크 클릭은 토글하지 않음
-        if (e.target.closest('.demo-card') || e.target.closest('a.paper-tag')) return;
-        card.classList.toggle('open');
-    });
-});
 
 // ── Photo tiles: slow crossfade through the pool ──
 // Six slots stay on screen; every few seconds one fades to a photo
