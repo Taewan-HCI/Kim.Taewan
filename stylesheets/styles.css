@@ -1477,10 +1477,24 @@ a.paper-tag:hover {
 }
 
 @media (max-width: 640px) {
+  .nav-inner {
+    padding: 0 20px;
+  }
+  .nav-divider,
+  .nav-sub {
+    display: none;
+  }
+  .nav-links {
+    gap: 12px;
+  }
+  .nav-links a {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
   .container {
     padding-left: 20px;
     padding-right: 20px;
-    padding-top: calc(var(--nav-h) + 48px);
+    padding-top: calc(var(--nav-h) + 32px);
   }
   .section-band { padding-top: 40px; padding-bottom: 40px; }
   .section-band-inner { padding-left: 20px; padding-right: 20px; }
