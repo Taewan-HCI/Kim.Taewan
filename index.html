@@ -277,7 +277,7 @@
         <ul class="work-grid">
             <li class="work-card">
                 <div class="work-card__media">
-                    <button type="button" class="work-card__video-trigger" data-video-trigger aria-label="Play DiaryMate introduction video">
+                    <button type="button" class="work-card__video-trigger" data-video-trigger data-video-src="videos/diarymate-intro.mp4" data-video-title="DiaryMate" data-video-meta="CHI 2024 · Writing a diary together with an LLM" aria-label="Play DiaryMate introduction video">
                         <img src="img/diarymate-demo.webp" loading="lazy" decoding="async" alt="DiaryMate journaling interface" style="--thumb-transform: translateY(6%) scale(1.18)">
                         <span class="work-card__play-badge" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -285,9 +285,6 @@
                             </svg>
                         </span>
                     </button>
-                    <video class="work-card__video" hidden loop playsinline controls preload="none" aria-label="DiaryMate introduction video" data-work-video>
-                        <source src="videos/diarymate-intro.mp4" type="video/mp4">
-                    </video>
                 </div>
                 <div class="work-card__body">
                     <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642693" target="_blank" rel="noopener noreferrer" class="work-card__title-link">
@@ -299,7 +296,7 @@
             </li>
             <li class="work-card">
                 <div class="work-card__media">
-                    <button type="button" class="work-card__video-trigger" data-video-trigger aria-label="Play MindfulDiary introduction video">
+                    <button type="button" class="work-card__video-trigger" data-video-trigger data-video-src="videos/mindfuldiary-intro.mp4" data-video-title="MindfulDiary" data-video-meta="CHI 2024 · LLM journaling for psychiatric patients" aria-label="Play MindfulDiary introduction video">
                         <img src="img/mindfuldiary-demo.webp" loading="lazy" decoding="async" alt="MindfulDiary journaling app screens" style="--thumb-transform: translateY(8%) scale(1.24)">
                         <span class="work-card__play-badge" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -307,9 +304,6 @@
                             </svg>
                         </span>
                     </button>
-                    <video class="work-card__video" hidden loop playsinline controls preload="none" aria-label="MindfulDiary introduction video" data-work-video>
-                        <source src="videos/mindfuldiary-intro.mp4" type="video/mp4">
-                    </video>
                 </div>
                 <div class="work-card__body">
                     <a href="https://dl.acm.org/doi/full/10.1145/3613904.3642937" target="_blank" rel="noopener noreferrer" class="work-card__title-link">
@@ -321,7 +315,7 @@
             </li>
             <li class="work-card">
                 <div class="work-card__media">
-                    <button type="button" class="work-card__video-trigger work-card__video-trigger--cover" data-video-trigger aria-label="Play Interaction Language for Jockey introduction video">
+                    <button type="button" class="work-card__video-trigger work-card__video-trigger--cover" data-video-trigger data-video-src="videos/jil-intro-1080p.mp4" data-video-title="Interaction Language for Jockey" data-video-meta="2026 · TwelveLabs · Agentic video AI" aria-label="Play Interaction Language for Jockey introduction video">
                         <img src="img/jockey-demo.webp" loading="lazy" decoding="async" alt="Jockey by TwelveLabs">
                         <span class="work-card__play-badge" aria-hidden="true">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -329,9 +323,6 @@
                             </svg>
                         </span>
                     </button>
-                    <video class="work-card__video" hidden loop playsinline controls preload="none" aria-label="Interaction Language for Jockey introduction video" data-work-video>
-                        <source src="videos/jil-intro-1080p.mp4" type="video/mp4">
-                    </video>
                 </div>
                 <div class="work-card__body">
                     <a href="https://www.twelvelabs.io/jockey" target="_blank" rel="noopener noreferrer" class="work-card__title-link">
@@ -756,29 +747,69 @@
 
 </main>
 
+<div id="work-video-modal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-modal__backdrop" data-modal-close></div>
+    <div class="video-modal__dialog">
+        <div class="video-modal__header">
+            <div class="video-modal__heading">
+                <h3 id="video-modal-title" class="video-modal__title" data-modal-title></h3>
+                <p class="video-modal__meta" data-modal-meta></p>
+            </div>
+            <button type="button" class="video-modal__close" data-modal-close aria-label="Close video player">Close ×</button>
+        </div>
+        <div class="video-modal__frame">
+            <video class="video-modal__video" controls playsinline loop preload="none" data-modal-video></video>
+        </div>
+    </div>
+</div>
+
 <script>
-// ── Selected work video trigger ───────────────────
+// ── Selected work video modal ─────────────────────
 (function () {
   const videoTriggers = document.querySelectorAll('[data-video-trigger]');
-  const workVideos = document.querySelectorAll('[data-work-video]');
+  const videoModal = document.querySelector('#work-video-modal');
+  const modalVideo = videoModal ? videoModal.querySelector('[data-modal-video]') : null;
+  const modalTitle = videoModal ? videoModal.querySelector('[data-modal-title]') : null;
+  const modalMeta = videoModal ? videoModal.querySelector('[data-modal-meta]') : null;
+  const modalClosers = videoModal ? videoModal.querySelectorAll('[data-modal-close]') : [];
+  let lastTrigger = null;
+
+  function closeVideoModal() {
+    if (!videoModal || !modalVideo) return;
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+    videoModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+    lastTrigger = null;
+  }
 
   videoTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      const media = trigger.closest('.work-card__media');
-      const video = media ? media.querySelector('[data-work-video]') : null;
-      if (!video) return;
+      if (!videoModal || !modalVideo) return;
+      const src = trigger.dataset.videoSrc;
+      if (!src) return;
 
-      workVideos.forEach((other) => {
-        if (other !== video && !other.paused) {
-          other.pause();
-        }
-      });
-
-      trigger.hidden = true;
-      video.hidden = false;
-      video.play().catch(() => {});
-      video.focus();
+      lastTrigger = trigger;
+      if (modalTitle) modalTitle.textContent = trigger.dataset.videoTitle || '';
+      if (modalMeta) modalMeta.textContent = trigger.dataset.videoMeta || '';
+      modalVideo.src = src;
+      videoModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      modalVideo.play().catch(() => {});
+      modalVideo.focus();
     });
+  });
+
+  modalClosers.forEach((el) => {
+    el.addEventListener('click', closeVideoModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoModal && !videoModal.hidden) {
+      closeVideoModal();
+    }
   });
 })();
 
