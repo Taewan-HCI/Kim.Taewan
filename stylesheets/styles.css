@@ -29,6 +29,7 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 14px;
   line-height: 1.65;
+  font-variant-emoji: text;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1514,6 +1515,41 @@ a.paper-tag:hover {
   .writing-item { flex-direction: column; }
   .writing-item-thumb { width: 100%; aspect-ratio: 16 / 9; }
   .post-title { font-size: 24px; }
+}
+
+@media (max-width: 559px) {
+  .work-grid {
+    gap: 18px;
+  }
+  .work-card {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .work-card__media {
+    border-radius: 6px;
+  }
+  .work-card__play-badge {
+    width: 32px;
+    height: 32px;
+  }
+  .work-card__body {
+    margin-top: 0;
+  }
+  .work-card__title {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .work-card__meta {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+  .work-card__desc {
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
 }
 
 @media print {
