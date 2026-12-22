@@ -1157,11 +1157,11 @@ a.paper-tag:hover {
 }
 
 .pub-entry__note--corresponding {
-  color: #9ca3af;
+  color: var(--text);
 }
 
 .pub-entry__authors sup {
-  color: var(--muted);
+  color: var(--text);
   font-weight: 400;
 }
 
