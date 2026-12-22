@@ -1156,6 +1156,15 @@ a.paper-tag:hover {
   font-style: italic;
 }
 
+.pub-entry__note--corresponding {
+  color: #9ca3af;
+}
+
+.pub-entry__authors sup {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 /* ─── Notes ─────────────────────────────────────── */
 .notes-section { margin-top: 64px; }
 .notes-heading {
