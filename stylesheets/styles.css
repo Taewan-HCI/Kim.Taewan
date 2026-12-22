@@ -1851,3 +1851,131 @@ a.paper-tag:hover {
   gap: 12px;
   padding: 4px 0;
 }
+
+/* ─── Mobile review: tighten scale & density ─────── */
+@media (max-width: 860px) {
+  .col-left {
+    margin-bottom: 32px;
+  }
+  .trio {
+    gap: 32px;
+  }
+  .intro {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: calc(var(--nav-h) + 20px) 18px 40px;
+  }
+  .nav-inner {
+    padding: 0 18px;
+  }
+  .nav-wordmark {
+    font-size: 1.125rem;
+  }
+  .nav-links {
+    gap: 10px;
+  }
+  .nav-links a {
+    font-size: 0.6875rem;
+  }
+  .hero {
+    margin-bottom: 20px;
+  }
+  .hero-name {
+    font-size: 1.625rem;
+    letter-spacing: -0.025em;
+  }
+  .hero-statement {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  .hero-bio {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+  .hero-links a {
+    font-size: 0.6875rem;
+  }
+  .section-label,
+  .vision-eyebrow {
+    font-size: 0.625rem;
+    margin-bottom: 8px;
+  }
+  .vision-title {
+    font-size: 1.25rem;
+  }
+  .vision-lead {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+  .research-row__title {
+    font-size: 0.9375rem;
+  }
+  .work-grid {
+    gap: 14px;
+  }
+  .work-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .work-card__title {
+    font-size: 0.875rem;
+  }
+  .work-card__desc {
+    font-size: 0.6875rem;
+    line-height: 1.55;
+  }
+  .work-card__meta,
+  .tl-date {
+    font-size: 0.625rem;
+  }
+  .pub-years {
+    gap: 20px;
+  }
+  .pub-year {
+    gap: 8px;
+  }
+  .pub-year__heading {
+    font-size: 1rem;
+  }
+  .pub-entry__title {
+    font-size: 0.8125rem;
+  }
+  .pub-entry__authors,
+  .pub-entry__venue {
+    font-size: 0.6875rem;
+  }
+  .pub-entry__format,
+  .pub-entry__note {
+    font-size: 0.625rem;
+  }
+  .tl-item {
+    gap: 8px;
+    padding: 5px 0;
+  }
+  .tl-title {
+    font-size: 0.8125rem;
+  }
+  .tl-role {
+    font-size: 0.6875rem;
+  }
+  .news-item {
+    grid-template-columns: 48px 1fr;
+    gap: 10px;
+    padding: 4px 0;
+  }
+  .news-text {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .news-date {
+    font-size: 0.5625rem;
+  }
+  .site-footer {
+    margin-top: 36px;
+    padding-top: 14px;
+  }
+}
