@@ -5,14 +5,16 @@
 /* ─── Tokens ─────────────────────────────────────── */
 :root {
   --bg:          #ffffff;
-  --surface:     #f9fafb;
-  --border:      #e5e7eb;
-  --text:        #111827;
-  --sub:         #374151;
-  --muted:       #6b7280;
+  --surface:     #f7f7f5;
+  --border:      #e2e2dd;
+  --text:        #171717;
+  --sub:         #5e5e5b;
+  --muted:       #5e5e5b;
   --accent:      #1d4ed8;
   --accent-soft: #eff6ff;
-  --serif:       'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sans:        'Inter', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif:       'Inter', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wordmark:    'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --nav-h:       64px;
 }
@@ -26,9 +28,9 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--sans);
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.6;
   font-variant-emoji: text;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -1656,4 +1658,196 @@ a.paper-tag:hover {
   .top-nav { display: none; }
   .container { padding-top: 24px; }
   body::before { display: none; }
+}
+
+/* ─── ALIGN Lab theme alignment ─────────────────── */
+.top-nav {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-wordmark {
+  font-family: var(--wordmark);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.nav-sub {
+  font-family: var(--wordmark);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.hero-eyebrow,
+.section-label,
+.vision-eyebrow {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hero-statement {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--sub);
+}
+
+.hero-bio {
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.hero-links a {
+  font-size: 0.75rem;
+}
+
+.vision-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.vision-lead {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.research-row__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.work-card__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pub-entry__title {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pub-year__heading {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.tl-title {
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.news-text {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.news-date {
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+}
+
+.pub-entry__authors {
+  font-size: 0.75rem;
+}
+
+.pub-entry__venue {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pub-entry__format,
+.pub-entry__note {
+  font-size: 0.6875rem;
+}
+
+.work-card__desc {
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.tl-role {
+  font-size: 0.75rem;
+}
+
+.work-card__meta,
+.tl-date {
+  font-size: 0.6875rem;
+}
+
+.work-card,
+.research-row,
+.tl-item,
+.pub-entry {
+  border-color: var(--border);
+}
+
+
+/* ─── Density adjustments ─────────────────────── */
+.container {
+  padding: calc(var(--nav-h) + 24px) 24px 56px;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  margin-bottom: 10px;
+}
+
+.work-grid {
+  gap: 24px 20px;
+}
+
+.pub-years {
+  gap: clamp(24px, 3.5vw, 32px);
+}
+
+.pub-year {
+  gap: 10px;
+}
+
+.tl-item {
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.site-footer {
+  margin-top: 48px;
+  padding-top: 16px;
+}
+
+.news-item {
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 4px 0;
 }
